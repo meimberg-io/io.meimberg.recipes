@@ -1,0 +1,3 @@
+# Extends the default gitleaks rules. Allowlisted paths hold example or fixture values only.
+[extend]
+useDefault = true
