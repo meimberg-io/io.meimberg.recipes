@@ -3,6 +3,9 @@ name: Build and Deploy Recipes
 on:
   push:
     branches: [ main, master ]
+  schedule:
+    - cron: '7 6 * * 0'
+  workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
@@ -40,6 +43,8 @@ jobs:
     - name: Build and push Docker image
       uses: docker/build-push-action@v7
       with:
+        pull: true
+        no-cache: ${{ github.event_name == 'schedule' }}
         context: .
         file: ./Dockerfile
         push: true
@@ -54,7 +59,7 @@ jobs:
   deploy:
     needs: build-and-push
     runs-on: ubuntu-latest
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    if: (github.event_name == 'push' || github.event_name == 'schedule') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     env:
       PROJECT_NAME: recipes
       APP_DOMAIN: ${{ vars.APP_DOMAIN }}
