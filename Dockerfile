@@ -49,8 +49,13 @@ ENV NODE_ENV production
 # Uncomment the following line in case you want to disable telemetry during runtime.
 # ENV NEXT_TELEMETRY_DISABLED 1
 
-# Patch base-image OS packages to clear fixable Alpine CVEs (ANS-17 Trivy gate)
-RUN apk --no-cache upgrade
+# The runner only starts server.js (Next.js standalone): it never calls npm, npx or corepack. Patching the OS
+# packages clears fixable Alpine CVEs; removing npm, npx and corepack with the libraries they bundle also clears
+# the Trivy gate's bundled-npm findings (e.g. node-tar under /usr/local/lib/node_modules/npm), which no app-level
+# npm update or apk upgrade can reach. (ANS-17)
+RUN apk --no-cache upgrade \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+    /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
