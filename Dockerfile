@@ -49,6 +49,9 @@ ENV NODE_ENV production
 # Uncomment the following line in case you want to disable telemetry during runtime.
 # ENV NEXT_TELEMETRY_DISABLED 1
 
+# Patch base-image OS packages to clear fixable Alpine CVEs (ANS-17 Trivy gate)
+RUN apk --no-cache upgrade
+
 RUN addgroup --system --gid 1001 nodejs
 RUN adduser --system --uid 1001 nextjs
 
