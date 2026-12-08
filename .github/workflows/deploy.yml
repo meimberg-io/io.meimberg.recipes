@@ -5,7 +5,7 @@ on:
   push:
     branches: [ main, master ]
   schedule:
-    - cron: '7 6 * * 0'
+    - cron: '7 6 1,15 * *'
   workflow_dispatch:
 
 # Deploys run one at a time: two merges in a row must not deploy side by side. A pull request has a group of
