@@ -57,7 +57,7 @@ jobs:
       uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
       with:
         pull: true
-        no-cache: ${{ github.event_name == 'schedule' }}
+        no-cache: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
         context: .
         file: ./Dockerfile
         push: ${{ github.event_name != 'pull_request' }}
@@ -75,7 +75,7 @@ jobs:
     permissions:
       contents: read
       packages: read
-    if: (github.event_name == 'push' || github.event_name == 'schedule') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
+    if: (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')
     env:
       PROJECT_NAME: recipes
       APP_DOMAIN: ${{ vars.APP_DOMAIN }}
