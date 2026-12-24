@@ -14,9 +14,9 @@ export const categoryConfig = {
     subCategories: undefined,
   },
   'Hauptspeisen': {
-    notionCategories: ['Hauptspeisen', 'Hauptgerichte', 'Pasta', 'Special'],
-    subCategories: ['Hauptgerichte', 'Pasta', 'Special'] as SubCategory[],
-    // Recipes without a subcategory but in Hauptspeisen go to "Special" group
+    notionCategories: ['Hauptspeisen', 'Hauptgerichte', 'Pasta', 'Specials'],
+    subCategories: ['Hauptgerichte', 'Pasta', 'Specials'] as SubCategory[],
+    // Recipes without a subcategory but in Hauptspeisen go to "Specials" group
   },
   'Suppen': {
     notionCategories: ['Suppen'],
@@ -36,6 +36,10 @@ export const categoryConfig = {
   },
   'Grillen': {
     notionCategories: ['Grillen'],
+    subCategories: undefined,
+  },
+  'Festmahl': {
+    notionCategories: ['Festmahl'],
     subCategories: undefined,
   },
   'Ideen': {

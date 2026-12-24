@@ -61,6 +61,12 @@ export const navigationTabs: NavigationTab[] = [
     icon: '🔥',
   },
   {
+    id: 'Festmahl',
+    label: 'Festmahl',
+    slug: 'festmahl',
+    icon: '🎄',
+  },
+  {
     id: 'Ideen',
     label: 'Ideen',
     slug: 'ideen',

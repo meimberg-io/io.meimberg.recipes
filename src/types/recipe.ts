@@ -7,12 +7,13 @@ export type Category =
   | 'Dessert'
   | 'Komponenten'
   | 'Grillen'
+  | 'Festmahl'
   | 'Ideen'
 
 export type SubCategory = 
   | 'Hauptgerichte'
   | 'Pasta'
-  | 'Special'
+  | 'Specials'
 
 export interface Recipe {
   id: string

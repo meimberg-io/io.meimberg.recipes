@@ -371,7 +371,7 @@ export async function getRecipeById(id: string): Promise<Recipe | null> {
       title,
       description,
       category,
-      subCategory: subCategory as 'Hauptgerichte' | 'Pasta' | 'Special' | undefined,
+      subCategory: subCategory as 'Hauptgerichte' | 'Pasta' | 'Specials' | undefined,
       notionCategory,
       vegetarian,
       status,
